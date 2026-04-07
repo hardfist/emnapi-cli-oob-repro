@@ -1,0 +1,27 @@
+{
+  "name": "emnapi-napi-rs-cli-wasm-oob-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "repro": "node scripts/repro.mjs"
+  },
+  "devDependencies": {
+    "@emnapi/core": "1.9.2",
+    "@emnapi/runtime": "1.9.2",
+    "@napi-rs/cli": "3.6.0",
+    "@napi-rs/wasm-runtime": "1.1.2",
+    "emnapi": "1.9.2"
+  },
+  "napi": {
+    "binaryName": "old_source_cli",
+    "packageName": "emnapi-main-thread-init-repro",
+    "targets": [
+      "wasm32-wasip1-threads"
+    ],
+    "wasm": {
+      "initialMemory": 1024,
+      "maximumMemory": 65536
+    }
+  }
+}
